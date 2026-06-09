@@ -1,57 +1,57 @@
 # Sequential Thinking Skill for AI Agents
 
-![Sequential Thinking Banner](https://img.shields.io/badge/AI%20Agent%20Skill-Problem%20Solving-blueviolet?style=for-the-badge)
+![Sequential Thinking Banner](https://img.shields.io/badge/AI%20Agent%20Skill-Structured%20Problem%20Solving-blueviolet?style=for-the-badge)
 
 ## 🌟 Overview
 
-Welcome to the **Sequential Thinking Skill**, a powerful and innovative tool designed to enhance the problem-solving capabilities of AI agents like Claude, Codex, and other compatible platforms. This skill guides AI through a structured, progressive thinking process, enabling it to tackle complex challenges systematically, reflect on its progress, and refine its approach based on intermediate results.
+Welcome to the **Sequential Thinking Skill**, a robust and innovative meta-cognitive tool designed to significantly enhance the problem-solving, debugging, and reasoning capabilities of AI agents. This skill provides a structured, progressive framework that guides AI through complex challenges, ensuring systematic analysis, iterative refinement, and verifiable outcomes. It transforms AI agents from reactive tools into proactive, strategic cognitive partners capable of tackling the most demanding tasks.
 
-In the rapidly evolving landscape of AI agents, the ability to break down problems and think critically is paramount. This skill provides that missing piece, transforming your agent from a reactive tool into a proactive, strategic problem-solver.
+In the rapidly evolving landscape of AI, the ability to approach problems with clarity, avoid common pitfalls, and produce reliable results is paramount. The Sequential Thinking skill fills this critical gap by enforcing a disciplined workflow that promotes deep understanding, logical decomposition, and rigorous verification at every stage.
 
 ## ✨ Features
 
-*   **Structured Problem Solving**: Implements a clear, step-by-step methodology for addressing complex tasks.
-*   **Iterative Refinement**: Encourages reflection and adaptation, allowing the agent to learn and improve its approach.
-*   **Enhanced Decision Making**: Provides a framework for logical progression, reducing errors and improving outcome quality.
-*   **Broad Compatibility**: Designed with the open Agent Skills specification, ensuring compatibility with a wide range of AI agents, fostering a collaborative ecosystem.
-*   **Developer-Friendly**: Easy to integrate and extend, with a clear `SKILL.md` and Python core logic.
+*   **Structured Problem Solving**: Implements a clear, step-by-step methodology for addressing complex tasks, from initial understanding to final synthesis.
+*   **Iterative Refinement & Self-Correction**: Encourages continuous reflection, adaptation, and adjustment of plans based on feedback and new information, preventing circular reasoning.
+*   **Enhanced Decision Making**: Provides a framework for logical progression, reducing errors and improving outcome quality through explicit decision checkpoints and rationale summarization.
+*   **Robustness & Reliability**: Incorporates mechanisms for tracking assumptions and risks, defining clear verification criteria, and preventing hallucination.
+*   **Broad Compatibility**: Designed with the open Agent Skills specification, ensuring compatibility with a wide range of AI agents (e.g., Claude, Codex, Gemini CLI), fostering a collaborative ecosystem.
+*   **Community-Driven & Developer-Friendly**: Easy to integrate and extend, with a clear `SKILL.md` providing detailed instructions and a `CONTRIBUTING.md` for community engagement.
+*   **Private Chain-of-Thought Protection**: Guides agents to produce concise, actionable summaries of decisions and progress without exposing internal reasoning processes.
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-To use this skill, your AI agent must support the [Agent Skills specification](https://agentskills.io/home) and be capable of executing Python scripts.
+To utilize this skill, your AI agent must support the [Agent Skills specification](https://agentskills.io/home) and be capable of executing Python scripts.
 
 ### Installation
 
 1.  **Clone the repository**:
     ```bash
     git clone https://github.com/tigee1311/sequential-thinking-ai-skill.git
-    cd sequential-thinking-skill
+    cd sequential-thinking-ai-skill
     ```
-2.  **Integrate with your AI Agent**: Follow your AI agent's specific instructions for adding new skills. Typically, this involves pointing your agent to the `sequential-thinking-skill` directory or directly to the `SKILL.md` file.
+2.  **Integrate with your AI Agent**: Follow your AI agent's specific instructions for adding new skills. Typically, this involves pointing your agent to the `sequential-thinking-ai-skill` directory or directly to the `SKILL.md` file.
 
 ### Usage
 
-Once installed, your AI agent can invoke the 
-Sequential Thinking skill by providing a problem statement. The skill will guide the agent through the following steps:
+Once installed, your AI agent can invoke the Sequential Thinking skill by providing a problem statement that meets its trigger conditions. The skill will then guide the agent through a structured process:
 
-1.  **Understand the Problem**: Define the problem statement and scope.
-2.  **Break Down the Problem**: Decompose into smaller sub-problems.
-3.  **Plan Each Step**: Outline actions and tools for each sub-problem.
-4.  **Execute and Reflect**: Perform actions and evaluate results.
-5.  **Iterate and Refine**: Adjust plans based on feedback.
-6.  **Synthesize and Conclude**: Formulate a comprehensive solution.
+1.  **Understand and Define the Problem**: Clarify the core goal, constraints, and initial assumptions.
+2.  **Decompose and Plan**: Break down the problem into manageable sub-problems and outline a high-level action plan.
+3.  **Execute and Verify**: Perform actions for the current step and rigorously confirm outcomes against defined criteria.
+4.  **Reflect and Refine**: Evaluate results, update assumptions/risks, and adjust the overall plan iteratively.
+5.  **Synthesize and Conclude**: Consolidate all findings into a comprehensive, verifiable solution.
 
-Example prompt for your AI agent:
+**Example Prompt for your AI Agent**:
 
 ```
-"Using the 'Sequential Thinking' skill, help me devise a strategy to reduce cloud infrastructure costs by 20% within the next quarter. Start by understanding the problem, then break it down into actionable steps."
+"Using the 'Sequential Thinking' skill, help me devise a strategy to reduce cloud infrastructure costs by 20% within the next quarter. Start by understanding the problem, then break it down into actionable steps, tracking assumptions and risks."
 ```
 
 ## 💡 Why This Skill?
 
-Many AI agents excel at generating content or answering direct questions, but struggle with complex, multi-step problem-solving that requires iterative refinement and strategic planning. The Sequential Thinking skill fills this gap, providing a robust framework for your agent to tackle challenges that demand more than a single-shot response. This transforms AI agents from reactive tools into proactive, strategic cognitive partners.
+Many AI agents excel at generating content or answering direct questions but often struggle with complex, multi-step problem-solving that demands iterative refinement, strategic planning, and robust verification. The Sequential Thinking skill addresses this by providing a robust framework for your agent to tackle challenges that require more than a single-shot response. It instills a disciplined approach, enabling agents to navigate uncertainty, avoid common cognitive biases, and produce consistently reliable results, making them true cognitive partners in demanding workflows.
 
 ## 🤝 Contributing
 
@@ -60,8 +60,6 @@ We welcome and encourage contributions to the Sequential Thinking Skill! Whether
 ## 📄 License
 
 This project is licensed under the MIT License - see the `LICENSE` file for details.
-
-
 
 ## 📞 Contact
 
