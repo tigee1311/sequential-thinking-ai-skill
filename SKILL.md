@@ -1,6 +1,6 @@
 name: Sequential Thinking
 description: A skill that guides AI agents through a structured, progressive thinking process to solve complex problems. It breaks down tasks into manageable steps, encourages reflection, and refines approaches based on intermediate results.
-author: Manus AI
+author: Community Contributor
 version: 0.1.0
 tags:
   - AI Agent

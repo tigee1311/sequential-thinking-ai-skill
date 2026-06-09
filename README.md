@@ -1,10 +1,10 @@
 # Sequential Thinking Skill for AI Agents
 
-![Sequential Thinking Banner](https://img.shields.io/badge/AI%20Agent%20Skill-Problem%20Solving-blueviolet?style=for-the-badge&logo=github)
+![Sequential Thinking Banner](https://img.shields.io/badge/AI%20Agent%20Skill-Problem%20Solving-blueviolet?style=for-the-badge)
 
 ## 🌟 Overview
 
-Welcome to the **Sequential Thinking Skill**, a powerful and innovative tool designed to enhance the problem-solving capabilities of AI agents like Claude, Codex, and other compatible platforms. This skill guides your AI through a structured, progressive thinking process, enabling it to tackle complex challenges systematically, reflect on its progress, and refine its approach based on intermediate results.
+Welcome to the **Sequential Thinking Skill**, a powerful and innovative tool designed to enhance the problem-solving capabilities of AI agents like Claude, Codex, and other compatible platforms. This skill guides AI through a structured, progressive thinking process, enabling it to tackle complex challenges systematically, reflect on its progress, and refine its approach based on intermediate results.
 
 In the rapidly evolving landscape of AI agents, the ability to break down problems and think critically is paramount. This skill provides that missing piece, transforming your agent from a reactive tool into a proactive, strategic problem-solver.
 
@@ -13,7 +13,7 @@ In the rapidly evolving landscape of AI agents, the ability to break down proble
 *   **Structured Problem Solving**: Implements a clear, step-by-step methodology for addressing complex tasks.
 *   **Iterative Refinement**: Encourages reflection and adaptation, allowing the agent to learn and improve its approach.
 *   **Enhanced Decision Making**: Provides a framework for logical progression, reducing errors and improving outcome quality.
-*   **Broad Compatibility**: Designed with the open Agent Skills specification, ensuring compatibility with a wide range of AI agents.
+*   **Broad Compatibility**: Designed with the open Agent Skills specification, ensuring compatibility with a wide range of AI agents, fostering a collaborative ecosystem.
 *   **Developer-Friendly**: Easy to integrate and extend, with a clear `SKILL.md` and Python core logic.
 
 ## 🚀 Getting Started
@@ -51,22 +51,18 @@ Example prompt for your AI agent:
 
 ## 💡 Why This Skill?
 
-Many AI agents excel at generating content or answering direct questions, but struggle with complex, multi-step problem-solving that requires iterative refinement and strategic planning. The Sequential Thinking skill fills this gap, providing a robust framework for your agent to tackle challenges that demand more than a single-shot response. This makes your AI agent not just a tool, but a true cognitive partner.
+Many AI agents excel at generating content or answering direct questions, but struggle with complex, multi-step problem-solving that requires iterative refinement and strategic planning. The Sequential Thinking skill fills this gap, providing a robust framework for your agent to tackle challenges that demand more than a single-shot response. This transforms AI agents from reactive tools into proactive, strategic cognitive partners.
 
 ## 🤝 Contributing
 
-We welcome contributions to the Sequential Thinking Skill! Whether it's improving the core logic, adding more sophisticated examples, or enhancing the documentation, your input is valuable. Please refer to our `CONTRIBUTING.md` (coming soon!) for guidelines.
+We welcome and encourage contributions to the Sequential Thinking Skill! Whether it's improving the core logic, adding more sophisticated examples, or enhancing the documentation, your input is invaluable to the community. Please refer to our `CONTRIBUTING.md` for detailed guidelines on how to get involved.
 
 ## 📄 License
 
 This project is licensed under the MIT License - see the `LICENSE` file for details.
 
-## ⭐ Show Your Support
 
-If you find this skill useful, please give it a star on GitHub! Your support helps us continue to develop and improve AI agent capabilities.
-
-[![Star on GitHub](https://img.shields.io/github/stars/tigee1311/sequential-thinking-ai-skill?style=social)](https://github.com/tigee1311/sequential-thinking-ai-skill)
 
 ## 📞 Contact
 
-For questions, feedback, or collaboration, please open an issue on GitHub or reach out to [your-email@example.com].
+For questions, feedback, or collaboration, please open an issue on GitHub or reach out to community@sequential-thinking.org.
