@@ -1,5 +1,27 @@
+"""Core helper script for the Sequential Thinking agent skill.
+
+The functions below do not perform real LLM inference: they produce the
+structured *scaffolding* (scope, sub-problems, plans, reflections) that the
+calling agent fills in with its own reasoning.  ``_simulate_llm_reasoning`` is
+an explicit placeholder for that agent-side reasoning, so the script stays
+runnable offline and needs no API key or third-party package.
+"""
+
+import argparse
 import json
+import sys
 import time
+
+STEPS = (
+    "understand",
+    "breakdown",
+    "plan",
+    "execute",
+    "reflect",
+    "iterate",
+    "synthesize",
+)
+
 
 def _simulate_llm_reasoning(prompt):
     """Simulates a more complex LLM reasoning process."""
@@ -47,8 +69,28 @@ def plan_step(sub_problem, context):
         "plan": plan
     }
 
+def _coerce_plan(plan):
+    """Normalises a plan into a dict with an ``action`` key.
+
+    The CLI can only hand us a string, so a plan arriving from ``--problem_statement``
+    is either a JSON object or a bare description of the action to perform.
+    """
+    if isinstance(plan, str):
+        try:
+            decoded = json.loads(plan)
+        except ValueError:
+            decoded = None
+        plan = decoded if isinstance(decoded, dict) else {"action": plan}
+    if not isinstance(plan, dict):
+        raise TypeError(f"plan must be a mapping or a string, got {type(plan).__name__}")
+    if "action" not in plan:
+        plan = {**plan, "action": "Execute the planned step"}
+    return plan
+
+
 def execute_and_reflect(plan, context):
     """Executes planned actions, simulates results, and critically evaluates outcomes for reflection."""
+    plan = _coerce_plan(plan)
     execution_log = f"Simulating execution of: {plan['action']}."
     simulated_result = f"Simulated outcome for {plan['action']}: Data processed, API call successful."
     reflection_reasoning = _simulate_llm_reasoning(f"Reflect on execution of {plan['action']} with result: {simulated_result}")
@@ -96,8 +138,12 @@ def synthesize_and_conclude(all_results, initial_problem):
     }
 
 def main(problem_statement, current_step, context_json):
-    context = json.loads(context_json) if context_json else {}
-    result = {}
+    """Dispatches a single step and prints its JSON result. Returns an exit code."""
+    try:
+        context = json.loads(context_json) if context_json else {}
+    except ValueError as exc:
+        print(f"error: --context must be a JSON object: {exc}", file=sys.stderr)
+        return 2
 
     if current_step == "understand":
         result = understand_problem(problem_statement)
@@ -105,25 +151,32 @@ def main(problem_statement, current_step, context_json):
         result = break_down_problem(problem_statement, context)
     elif current_step == "plan":
         result = plan_step(problem_statement, context)
-    elif current_step == "execute":
-        result = execute_and_reflect(problem_statement, context)
-    elif current_step == "reflect":
-        # Reflection is now integrated into execute_and_reflect for a more natural flow
+    elif current_step in ("execute", "reflect"):
+        # Reflection is integrated into execute_and_reflect for a more natural flow.
         result = execute_and_reflect(problem_statement, context)
     elif current_step == "iterate":
         result = iterate_and_refine(problem_statement, context)
     elif current_step == "synthesize":
-        result = synthesize_and_conclude(problem_statement, context)
+        result = synthesize_and_conclude(all_results=context, initial_problem=problem_statement)
     else:
-        result = {"status": "error", "message": "Invalid step provided."}
+        print(
+            f"error: unknown step {current_step!r}; expected one of {', '.join(STEPS)}",
+            file=sys.stderr,
+        )
+        return 2
 
     print(json.dumps(result, indent=2))
+    return 0
+
 
 if __name__ == '__main__':
-    import argparse
     parser = argparse.ArgumentParser(description='Sequential Thinking AI Agent Skill Core Script')
-    parser.add_argument('--problem_statement', type=str, required=True, help='The initial problem or task.')
-    parser.add_argument('--current_step', type=str, required=True, help='The current step in the sequential thinking process.')
-    parser.add_argument('--context', type=str, default='{}', help='JSON string of relevant context or previous results.')
+    parser.add_argument('--problem_statement', type=str, required=True,
+                        help='The initial problem or task. For the "execute"/"reflect" steps this '
+                             'is the plan (JSON object or action description) to act on.')
+    parser.add_argument('--current_step', type=str, required=True, choices=STEPS,
+                        help='The current step in the sequential thinking process.')
+    parser.add_argument('--context', type=str, default='{}',
+                        help='JSON object of relevant context or previous results.')
     args = parser.parse_args()
-    main(args.problem_statement, args.current_step, args.context)
+    sys.exit(main(args.problem_statement, args.current_step, args.context))
