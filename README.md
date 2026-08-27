@@ -49,6 +49,31 @@ Once installed, your AI agent can invoke the Sequential Thinking skill by provid
 "Using the 'Sequential Thinking' skill, help me devise a strategy to reduce cloud infrastructure costs by 20% within the next quarter. Start by understanding the problem, then break it down into actionable steps, tracking assumptions and risks."
 ```
 
+## 🛠️ Development & Verification
+
+The skill and its backtest harness use only the Python standard library — there are no
+runtime dependencies and **no API key is required** to run anything in this repository.
+The `dev` extra pulls in `pytest` and `PyYAML` for the test suite only.
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+
+pytest                          # smoke tests: SKILL.md validity + every CLI step
+python backtests/evaluator.py   # structural backtest over backtests/test_prompts.json
+```
+
+Run a single step of the bundled helper script directly:
+
+```bash
+python sequential_thinking_core.py \
+  --current_step breakdown \
+  --problem_statement "Reduce cloud infrastructure costs by 20% this quarter" \
+  --context '{}'
+```
+
+See `BACKTEST_REPORT.md` for what the backtest score does and does not measure.
+
 ## 💡 Why This Skill?
 
 Many AI agents excel at generating content or answering direct questions but often struggle with complex, multi-step problem-solving that demands iterative refinement, strategic planning, and robust verification. The Sequential Thinking skill addresses this by providing a robust framework for your agent to tackle challenges that require more than a single-shot response. It instills a disciplined approach, enabling agents to navigate uncertainty, avoid common cognitive biases, and produce consistently reliable results, making them true cognitive partners in demanding workflows.
