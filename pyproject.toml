@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sequential-thinking-ai-skill"
+version = "0.2.1"
+description = "A meta-cognitive Agent Skill that guides AI agents through structured problem-solving, debugging, and complex reasoning."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "Community Contributor" }]
+keywords = ["ai-agent", "agent-skill", "problem-solving", "reasoning", "planning"]
+
+# The skill and its backtest harness import only the Python standard library
+# (argparse, json, os, subprocess, sys, time). There are deliberately no runtime
+# dependencies, and no LLM/API key is required to run anything in this repo.
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.4",
+    "PyYAML==6.0.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/tigee1311/sequential-thinking-ai-skill"
+
+[tool.setuptools]
+py-modules = ["sequential_thinking_core"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
