@@ -1,41 +1,45 @@
 import json
 import os
 import subprocess
+import sys
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CORE_SCRIPT = os.path.join(REPO_ROOT, "sequential_thinking_core.py")
+PROMPTS_PATH = os.path.join(REPO_ROOT, "backtests", "test_prompts.json")
+RESULTS_PATH = os.path.join(REPO_ROOT, "backtests", "results.json")
+
+
+def _extract_json(stdout):
+    """Parses the core script's stdout, tolerating leading/trailing chatter."""
+    try:
+        return json.loads(stdout)
+    except ValueError:
+        pass
+    start, end = stdout.find('{'), stdout.rfind('}') + 1
+    if start == -1 or end <= start:
+        raise ValueError("no JSON object found in output")
+    return json.loads(stdout[start:end])
+
 
 def run_skill_step(problem, step, context='{}'):
     """Runs a single step of the sequential thinking skill via the core script."""
     cmd = [
-        "python3", "sequential_thinking_core.py",
+        sys.executable, CORE_SCRIPT,
         "--problem_statement", problem,
         "--current_step", step,
         "--context", context
     ]
+    result = subprocess.run(cmd, capture_output=True, text=True, cwd=REPO_ROOT)
+    if result.returncode != 0:
+        message = (result.stderr or result.stdout).strip().splitlines()
+        message = message[-1] if message else f"exit code {result.returncode}"
+        print(f"  ! step '{step}' failed: {message}", file=sys.stderr)
+        return {"status": "error", "message": message}
     try:
-        result = subprocess.run(cmd, capture_output=True, text=True, check=True)
-        # The script prints some logs then the JSON. We need the last line for the JSON.
-        lines = result.stdout.strip().split('\n')
-        # Find the last line that is a valid JSON object
-        json_str = ""
-        for i in range(len(lines)-1, -1, -1):
-            line = lines[i].strip()
-            if line.startswith('{') and line.endswith('}'):
-                try:
-                    json.loads(line)
-                    json_str = line
-                    break
-                except:
-                    continue
-        if not json_str:
-            # Try to find JSON in the whole output if last line isn't it
-            try:
-                start = result.stdout.find('{')
-                end = result.stdout.rfind('}') + 1
-                json_str = result.stdout[start:end]
-            except:
-                return {"status": "error", "message": "Could not parse JSON output"}
-        return json.loads(json_str)
-    except Exception as e:
-        return {"status": "error", "message": str(e)}
+        return _extract_json(result.stdout)
+    except ValueError as exc:
+        print(f"  ! step '{step}' produced unparsable output: {exc}", file=sys.stderr)
+        return {"status": "error", "message": f"Could not parse JSON output: {exc}"}
 
 def evaluate_task(task):
     """Evaluates a single task by running through the skill's steps."""
@@ -91,30 +95,27 @@ def score_results(results, task):
     return score, max_score
 
 def main():
-    # Load tasks
-    with open('backtests/test_prompts.json', 'r') as f:
+    # Load tasks (paths are absolute, so the evaluator runs from any directory).
+    with open(PROMPTS_PATH, 'r') as f:
         tasks = json.load(f)
-        
+
     summary = []
     total_score = 0
     total_max = 0
-    
-    # Ensure we are in the correct directory
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    repo_root = os.path.dirname(script_dir)
-    os.chdir(repo_root)
-    
+
     for task in tasks:
         results = evaluate_task(task)
         score, max_score = score_results(results, task)
         total_score += score
         total_max += max_score
+        failed_steps = sorted(k for k, v in results.items() if v.get('status') == 'error')
         summary.append({
             "id": task['id'],
             "category": task['category'],
             "score": score,
             "max_score": max_score,
-            "status": "PASS" if score >= 3 else "FAIL"
+            "status": "PASS" if score >= 3 else "FAIL",
+            "failed_steps": failed_steps
         })
         
     report = {
@@ -124,7 +125,7 @@ def main():
         "task_summaries": summary
     }
     
-    with open('backtests/results.json', 'w') as f:
+    with open(RESULTS_PATH, 'w') as f:
         json.dump(report, f, indent=2)
         
     print(f"\nBacktest Complete. Overall Score: {total_score}/{total_max} ({report['percentage']:.2f}%)")

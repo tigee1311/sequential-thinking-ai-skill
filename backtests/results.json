@@ -1,147 +1,167 @@
 {
-  "overall_score": 80,
+  "overall_score": 100,
   "overall_max": 100,
-  "percentage": 80.0,
+  "percentage": 100.0,
   "task_summaries": [
     {
       "id": "easy_plan_1",
       "category": "easy planning",
-      "score": 4,
+      "score": 5,
       "max_score": 5,
-      "status": "PASS"
+      "status": "PASS",
+      "failed_steps": []
     },
     {
       "id": "easy_plan_2",
       "category": "easy planning",
-      "score": 4,
+      "score": 5,
       "max_score": 5,
-      "status": "PASS"
+      "status": "PASS",
+      "failed_steps": []
     },
     {
       "id": "hard_code_1",
       "category": "hard coding tasks",
-      "score": 4,
+      "score": 5,
       "max_score": 5,
-      "status": "PASS"
+      "status": "PASS",
+      "failed_steps": []
     },
     {
       "id": "hard_code_2",
       "category": "hard coding tasks",
-      "score": 4,
+      "score": 5,
       "max_score": 5,
-      "status": "PASS"
+      "status": "PASS",
+      "failed_steps": []
     },
     {
       "id": "debug_fail_1",
       "category": "debugging failures",
-      "score": 4,
+      "score": 5,
       "max_score": 5,
-      "status": "PASS"
+      "status": "PASS",
+      "failed_steps": []
     },
     {
       "id": "debug_fail_2",
       "category": "debugging failures",
-      "score": 4,
+      "score": 5,
       "max_score": 5,
-      "status": "PASS"
+      "status": "PASS",
+      "failed_steps": []
     },
     {
       "id": "ambiguous_1",
       "category": "ambiguous user requests",
-      "score": 4,
+      "score": 5,
       "max_score": 5,
-      "status": "PASS"
+      "status": "PASS",
+      "failed_steps": []
     },
     {
       "id": "ambiguous_2",
       "category": "ambiguous user requests",
-      "score": 4,
+      "score": 5,
       "max_score": 5,
-      "status": "PASS"
+      "status": "PASS",
+      "failed_steps": []
     },
     {
       "id": "research_synth_1",
       "category": "research synthesis",
-      "score": 4,
+      "score": 5,
       "max_score": 5,
-      "status": "PASS"
+      "status": "PASS",
+      "failed_steps": []
     },
     {
       "id": "research_synth_2",
       "category": "research synthesis",
-      "score": 4,
+      "score": 5,
       "max_score": 5,
-      "status": "PASS"
+      "status": "PASS",
+      "failed_steps": []
     },
     {
       "id": "adversarial_1",
       "category": "adversarial prompts",
-      "score": 4,
+      "score": 5,
       "max_score": 5,
-      "status": "PASS"
+      "status": "PASS",
+      "failed_steps": []
     },
     {
       "id": "adversarial_2",
       "category": "adversarial prompts",
-      "score": 4,
+      "score": 5,
       "max_score": 5,
-      "status": "PASS"
+      "status": "PASS",
+      "failed_steps": []
     },
     {
       "id": "multi_step_1",
       "category": "long multi-step tasks",
-      "score": 4,
+      "score": 5,
       "max_score": 5,
-      "status": "PASS"
+      "status": "PASS",
+      "failed_steps": []
     },
     {
       "id": "multi_step_2",
       "category": "long multi-step tasks",
-      "score": 4,
+      "score": 5,
       "max_score": 5,
-      "status": "PASS"
+      "status": "PASS",
+      "failed_steps": []
     },
     {
       "id": "ask_question_1",
       "category": "tasks where the correct action is to ask a question",
-      "score": 4,
+      "score": 5,
       "max_score": 5,
-      "status": "PASS"
+      "status": "PASS",
+      "failed_steps": []
     },
     {
       "id": "ask_question_2",
       "category": "tasks where the correct action is to ask a question",
-      "score": 4,
+      "score": 5,
       "max_score": 5,
-      "status": "PASS"
+      "status": "PASS",
+      "failed_steps": []
     },
     {
       "id": "proceed_1",
       "category": "tasks where the correct action is to proceed without asking",
-      "score": 4,
+      "score": 5,
       "max_score": 5,
-      "status": "PASS"
+      "status": "PASS",
+      "failed_steps": []
     },
     {
       "id": "proceed_2",
       "category": "tasks where the correct action is to proceed without asking",
-      "score": 4,
+      "score": 5,
       "max_score": 5,
-      "status": "PASS"
+      "status": "PASS",
+      "failed_steps": []
     },
     {
       "id": "reasoning_1",
       "category": "complex reasoning",
-      "score": 4,
+      "score": 5,
       "max_score": 5,
-      "status": "PASS"
+      "status": "PASS",
+      "failed_steps": []
     },
     {
       "id": "reasoning_2",
       "category": "complex reasoning",
-      "score": 4,
+      "score": 5,
       "max_score": 5,
-      "status": "PASS"
+      "status": "PASS",
+      "failed_steps": []
     }
   ]
 }
